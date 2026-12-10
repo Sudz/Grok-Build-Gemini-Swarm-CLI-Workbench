@@ -1,11 +1,34 @@
-<div align="center">
+# TraceHandoff — Grok Build & Gemini Swarm Supply-Chain CLI Workbench
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An interactive workbench and standalone CLI toolkit bridging **Grok Build** parked tasks with a 3-agent **Gemini** specialist swarm (`Trace` → `Root-Cause` → `Diff`) over Git-tracked `.parked-tasks/` JSON handoffs.
 
-  <h1>Built with AI Studio</h2>
+## CLI Toolkit (`/cli`)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `cli/trace-diff-parser.mjs`: Parses OpenTelemetry JSON and JSONL supply-chain trace files, computes destination wait (`dest_wait_ms`) and destination weight (`dest_weight_kg`) differences, isolates anomalous spans/events, and validates minimal unified diffs.
+- `cli/grok-gemini-config.sh`: Configures `.tracehandoff.rc.json`, `.parked-tasks/` directories, and `scripts/grok-park.sh` + `scripts/grok-resume.sh`.
+- `cli/gemini-swarm-worker.mjs`: Executes the sequential 3-agent Gemini swarm on parked tasks and emits `.handoff.json` + `.patch` files.
+- `cli/PROTOCOL.md`: Formal state machine, directory layout, and JSON contract specification.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Quick Start
 
-</div>
+```bash
+npm install
+export GEMINI_API_KEY="your-api-key"
+npm run dev
+```
+
+## CLI Workflow Setup
+
+```bash
+chmod +x cli/grok-gemini-config.sh
+./cli/grok-gemini-config.sh --init-git
+```
+
+## Publishing to GitHub
+
+```bash
+git init -b main
+git add .
+git commit -m "feat: add TraceHandoff workbench and Grok-Gemini CLI swarm kit"
+gh repo create tracehandoff --public --source=. --remote=origin --push
+```

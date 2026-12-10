@@ -1,0 +1,6 @@
+{
+  "name": "TraceHandoff",
+  "description": "Grok Build and Gemini swarm CLI workbench for diagnosing supply-chain destination wait regressions and exporting minimal Git handoff scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
